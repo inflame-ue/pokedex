@@ -1,6 +1,8 @@
 package main
 
-import "testing"
+import (
+	"testing"
+)
 
 func TestCleanInput(t *testing.T) {
 	cases := []struct {
@@ -21,19 +23,19 @@ func TestCleanInput(t *testing.T) {
 		},
 	}
 
-	for _, case := range cases {
-		actual := cleancleanInput(case.input)
+	for _, c := range cases {
+		actual := cleanInput(c.input)
 
-		if len(actual) != len(case.expected) {
-			t.Errorf("mismatch in slice length: %d for actual; %d for expected", len(actual), len(case.expected))
+		if len(actual) != len(c.expected) {
+			t.Errorf("mismatch in slice length: %d for actual; %d for expected", len(actual), len(c.expected))
 		}
 
 		for index := range actual {
 			word := actual[index]
-			expectedWord := case.expected[index]
+			expectedWord := c.expected[index]
 
 			if word != expectedWord {
-				t.Error("the word: %s and the expected word: %s do not match", word, expectedWord) 
+				t.Errorf("the word: %s and the expected word: %s do not match", word, expectedWord)
 			}
 		}
 	}
