@@ -1,0 +1,5 @@
+# binary files
+pokedexcli
+
+# log files
+*.log

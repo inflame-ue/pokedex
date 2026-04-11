@@ -17,6 +17,6 @@ func main() {
 		cleanUserInput := cleanInput(userInput)
 		firstWord := cleanUserInput[0]
 
-		fmt.Printf("Your command was: %s", firstWord)
+		fmt.Printf("Your command was: %s\n", firstWord)
 	}
 }
