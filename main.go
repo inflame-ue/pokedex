@@ -18,16 +18,33 @@ func commandExit() error {
 	return nil
 }
 
-var commands = map[string]cliCommand{
-	"exit": {
-		name:        "exit",
-		description: "Exit the Pokedex",
-		callback:    commandExit,
-	},
+func commandHelp() error {
+	fmt.Println("Welcome to the Pokedex!")
+	fmt.Println("Usage:")
+
+	for name, command := range commands {
+		fmt.Printf("%s: %s\n", name, command.description)
+	}
+
+	return nil
 }
+
+var commands map[string]cliCommand
 
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
+	commands = map[string]cliCommand{
+		"exit": {
+			name:        "exit",
+			description: "Exit the Pokedex",
+			callback:    commandExit,
+		},
+		"help": {
+			name:        "help",
+			description: "Displays a help message",
+			callback:    commandHelp,
+		},
+	}
 
 	for {
 		fmt.Print("Pokedex > ")
