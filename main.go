@@ -5,7 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/inflame-ue/pokedexcli/internal"
+	"github.com/inflame-ue/pokedexcli/internal/api"
+	internal "github.com/inflame-ue/pokedexcli/internal/api"
 )
 
 type cliCommand struct {
@@ -38,7 +39,7 @@ func commandHelp(conf *config) error {
 }
 
 func commandMap(conf *config) error {
-	locationArea, err := internal.GetLocationArea(conf.Next)
+	locationArea, err := api.GetLocationArea(conf.Next)
 
 	if err != nil {
 		return err
@@ -57,6 +58,7 @@ func commandMap(conf *config) error {
 func commandMapB(conf *config) error {
 	if conf.Previous == nil {
 		fmt.Println("you're on the first page")
+		return nil
 	}
 
 	locationArea, err := internal.GetLocationArea(conf.Previous)
