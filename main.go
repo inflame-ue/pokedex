@@ -55,6 +55,10 @@ func commandMap(conf *config) error {
 }
 
 func commandMapB(conf *config) error {
+	if conf.Previous == nil {
+		fmt.Println("you're on the first page")
+	}
+
 	locationArea, err := internal.GetLocationArea(conf.Previous)
 
 	if err != nil {
