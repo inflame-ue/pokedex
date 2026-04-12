@@ -14,7 +14,7 @@ import (
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(conf *config) error
+	callback    func(conf *config, params ...string) error
 }
 
 type config struct {
@@ -23,13 +23,13 @@ type config struct {
 	DataCache *pokecache.Cache
 }
 
-func commandExit(conf *config) error {
+func commandExit(conf *config, params ...string) error {
 	fmt.Println("Closing the Pokedex... Goodbye!")
 	os.Exit(0)
 	return nil
 }
 
-func commandHelp(conf *config) error {
+func commandHelp(conf *config, params ...string) error {
 	fmt.Println("Welcome to the Pokedex!")
 	fmt.Println("Usage:")
 	fmt.Println()
@@ -41,7 +41,7 @@ func commandHelp(conf *config) error {
 	return nil
 }
 
-func commandMap(conf *config) error {
+func commandMap(conf *config, params ...string) error {
 	locationArea, err := api.GetLocationArea(conf.Next, conf.DataCache)
 
 	if err != nil {
@@ -58,7 +58,7 @@ func commandMap(conf *config) error {
 	return nil
 }
 
-func commandMapB(conf *config) error {
+func commandMapB(conf *config, params ...string) error {
 	if conf.Previous == nil {
 		fmt.Println("you're on the first page")
 		return nil
@@ -77,6 +77,10 @@ func commandMapB(conf *config) error {
 		fmt.Println(area.Name)
 	}
 
+	return nil
+}
+
+func commandExplore(conf *config, params ...string) error {
 	return nil
 }
 
@@ -104,6 +108,11 @@ func main() {
 			name:        "mapb",
 			description: "Displays the previous 20 locations in the Pokemon world",
 			callback:    commandMapB,
+		},
+		"explore": {
+			name:        "explore",
+			description: "List all the Pokemon present in a location area",
+			callback:    commandExplore,
 		},
 	}
 	conf := config{
