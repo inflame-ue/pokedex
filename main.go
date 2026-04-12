@@ -4,6 +4,8 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+
+	"github.com/inflame-ue/pokedexcli/internal"
 )
 
 type cliCommand struct {
@@ -37,6 +39,7 @@ func commandHelp() error {
 }
 
 func commandMap() error {
+	fmt.Printf("%#v", internal.GetLocationArea())
 	return nil
 }
 
