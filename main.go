@@ -81,7 +81,20 @@ func commandMapB(conf *config, params ...string) error {
 }
 
 func commandExplore(conf *config, params ...string) error {
-	return nil
+	locationArea := params[0]
+	if len(locationArea) == 0 {
+		return fmt.Errorf("please provide the location area name")
+	}
+
+	pokemonInArea, err := internal.GetLocationAreaByName(locationArea, conf.DataCache)
+
+	if err != nil {
+		return err
+	}
+
+	for _, encounter := range pokemonInArea.PokemonEncounters {
+		fmt.Println(encounter.Pokemon.Name)
+	}
 }
 
 var commands map[string]cliCommand
