@@ -86,15 +86,20 @@ func commandExplore(conf *config, params ...string) error {
 		return fmt.Errorf("please provide the location area name")
 	}
 
+	fmt.Printf("Exploring %s...\n", locationArea)
+
 	pokemonInArea, err := internal.GetLocationAreaByName(locationArea, conf.DataCache)
 
 	if err != nil {
-		return err
+		return fmt.Errorf("failed to find pokemon in specified location: %v", err)
 	}
 
+	fmt.Println("Found Pokemon:")
 	for _, encounter := range pokemonInArea.PokemonEncounters {
-		fmt.Println(encounter.Pokemon.Name)
+		fmt.Printf(" - %s", encounter.Pokemon.Name)
 	}
+
+	return nil
 }
 
 var commands map[string]cliCommand
