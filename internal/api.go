@@ -2,7 +2,6 @@ package internal
 
 import (
 	"encoding/json"
-	"log"
 	"net/http"
 )
 
@@ -16,7 +15,7 @@ type LocationArea struct {
 	} `json:"results"`
 }
 
-func GetLocationArea(url *string) LocationArea {
+func GetLocationArea(url *string) (LocationArea, error) {
 	if url == nil {
 		tempUrl := "https://pokeapi.co/api/v2/location-area"
 		url = &tempUrl
@@ -24,15 +23,15 @@ func GetLocationArea(url *string) LocationArea {
 
 	res, err := http.Get(*url)
 	if err != nil {
-		log.Fatal(err)
+		return LocationArea{}, err
 	}
 	defer res.Body.Close()
 
-	var locations LocationArea
+	var location LocationArea
 	decoder := json.NewDecoder(res.Body)
-	if err := decoder.Decode(&locations); err != nil {
-		log.Fatal(err)
+	if err := decoder.Decode(&location); err != nil {
+		return LocationArea{}, err
 	}
 
-	return locations
+	return location, nil
 }
