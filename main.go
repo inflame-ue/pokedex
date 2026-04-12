@@ -4,9 +4,11 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"time"
 
 	"github.com/inflame-ue/pokedexcli/internal/api"
 	internal "github.com/inflame-ue/pokedexcli/internal/api"
+	"github.com/inflame-ue/pokedexcli/internal/pokecache"
 )
 
 type cliCommand struct {
@@ -16,8 +18,9 @@ type cliCommand struct {
 }
 
 type config struct {
-	Next     *string
-	Previous *string
+	Next      *string
+	Previous  *string
+	DataCache *pokecache.Cache
 }
 
 func commandExit(conf *config) error {
@@ -39,7 +42,7 @@ func commandHelp(conf *config) error {
 }
 
 func commandMap(conf *config) error {
-	locationArea, err := api.GetLocationArea(conf.Next)
+	locationArea, err := api.GetLocationArea(conf.Next, conf.DataCache)
 
 	if err != nil {
 		return err
@@ -61,7 +64,7 @@ func commandMapB(conf *config) error {
 		return nil
 	}
 
-	locationArea, err := internal.GetLocationArea(conf.Previous)
+	locationArea, err := internal.GetLocationArea(conf.Previous, conf.DataCache)
 
 	if err != nil {
 		return err
@@ -104,8 +107,9 @@ func main() {
 		},
 	}
 	conf := config{
-		Next:     nil,
-		Previous: nil,
+		Next:      nil,
+		Previous:  nil,
+		DataCache: pokecache.NewCache(5 * time.Second),
 	}
 
 	for {

@@ -2,7 +2,10 @@ package api
 
 import (
 	"encoding/json"
+	"io"
 	"net/http"
+
+	"github.com/inflame-ue/pokedexcli/internal/pokecache"
 )
 
 type LocationArea struct {
@@ -15,10 +18,19 @@ type LocationArea struct {
 	} `json:"results"`
 }
 
-func GetLocationArea(url *string) (LocationArea, error) {
+func GetLocationArea(url *string, cache *pokecache.Cache) (LocationArea, error) {
 	if url == nil {
 		tempUrl := "https://pokeapi.co/api/v2/location-area"
 		url = &tempUrl
+	}
+
+	data, ok := cache.Get(*url)
+	if ok {
+		var location LocationArea
+		if err := json.Unmarshal(data, &location); err != nil {
+			return LocationArea{}, err
+		}
+		return location, nil
 	}
 
 	res, err := http.Get(*url)
@@ -27,9 +39,13 @@ func GetLocationArea(url *string) (LocationArea, error) {
 	}
 	defer res.Body.Close()
 
+	body, err := io.ReadAll(res.Body)
+	if err != nil {
+		return LocationArea{}, err
+	}
+
 	var location LocationArea
-	decoder := json.NewDecoder(res.Body)
-	if err := decoder.Decode(&location); err != nil {
+	if err := json.Unmarshal(body, &location); err != nil {
 		return LocationArea{}, err
 	}
 
