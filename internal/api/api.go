@@ -43,6 +43,7 @@ func GetLocationArea(url *string, cache *pokecache.Cache) (LocationArea, error) 
 	if err != nil {
 		return LocationArea{}, err
 	}
+	cache.Add(*url, body)
 
 	var location LocationArea
 	if err := json.Unmarshal(body, &location); err != nil {
