@@ -96,8 +96,19 @@ func commandExplore(conf *config, params ...string) error {
 
 	fmt.Println("Found Pokemon:")
 	for _, encounter := range pokemonInArea.PokemonEncounters {
-		fmt.Printf(" - %s", encounter.Pokemon.Name)
+		fmt.Printf(" - %s\n", encounter.Pokemon.Name)
 	}
+
+	return nil
+}
+
+func commandCatch(conf *config, params ...string) error {
+	pokemonName := params[0]
+	if len(pokemonName) == 0 {
+		return fmt.Errorf("please specify the pokemon name")
+	}
+
+	fmt.Printf("Throwing a Pokeball at %s...\n", pokemonName)
 
 	return nil
 }
@@ -132,6 +143,11 @@ func main() {
 			description: "List all the Pokemon present in a location area",
 			callback:    commandExplore,
 		},
+		"catch": {
+			name:        "catch",
+			description: "Catch a pokemon! Catching Pokemon adds them to the Pokedex.",
+			callback:    commandCatch,
+		},
 	}
 	conf := config{
 		Next:      nil,
@@ -160,7 +176,7 @@ func main() {
 		}
 		err := command.callback(&conf, params...)
 		if err != nil {
-			fmt.Printf("error: %v", err)
+			fmt.Printf("error: %v\n", err)
 		}
 	}
 }
