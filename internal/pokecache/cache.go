@@ -33,11 +33,16 @@ func (cache *Cache) Add(key string, val []byte) {
 		createdAt: time.Now(),
 		val:       val,
 	}
+
+	cache.mu.Lock()
 	cache.data[key] = newCacheEntry
+	cache.mu.Unlock()
 }
 
 func (cache *Cache) Get(key string) ([]byte, bool) {
+	cache.mu.Lock()
 	value, ok := cache.data[key]
+	cache.mu.Unlock()
 	return value.val, ok
 }
 
