@@ -11,22 +11,21 @@ import (
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
-	config      *configType
+	callback    func(conf *config) error
 }
 
-type configType struct {
-	Next     string
-	Previous string
+type config struct {
+	Next     *string
+	Previous *string
 }
 
-func commandExit() error {
+func commandExit(conf *config) error {
 	fmt.Println("Closing the Pokedex... Goodbye!")
 	os.Exit(0)
 	return nil
 }
 
-func commandHelp() error {
+func commandHelp(conf *config) error {
 	fmt.Println("Welcome to the Pokedex!")
 	fmt.Println("Usage:")
 	fmt.Println()
@@ -38,12 +37,13 @@ func commandHelp() error {
 	return nil
 }
 
-func commandMap() error {
-	fmt.Printf("%#v", internal.GetLocationArea())
+func commandMap(conf *config) error {
+	locationArea := internal.GetLocationArea()
+
 	return nil
 }
 
-func commandBMap() error {
+func commandMapB(conf *config) error {
 	return nil
 }
 
@@ -67,11 +67,15 @@ func main() {
 			description: "Displays the names of 20 location areas in the Pokemon world",
 			callback:    commandMap,
 		},
-		"bmap": {
-			name:        "bmap",
+		"mapb": {
+			name:        "mapb",
 			description: "Displays the previous 20 locations in the Pokemon world",
-			callback:    commandBMap,
+			callback:    commandMapB,
 		},
+	}
+	conf := config{
+		Next:     nil,
+		Previous: nil,
 	}
 
 	for {
@@ -92,7 +96,7 @@ func main() {
 			fmt.Println("Unknown command")
 			continue
 		}
-		err := command.callback()
+		err := command.callback(&conf)
 		if err != nil {
 			fmt.Printf("error: %v", err)
 		}
