@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"fmt"
+	"math/rand/v2"
 	"os"
 	"time"
 
@@ -28,6 +29,8 @@ func commandExit(conf *config, params ...string) error {
 	os.Exit(0)
 	return nil
 }
+
+var pokedex = make(map[string]internal.Pokemon)
 
 func commandHelp(conf *config, params ...string) error {
 	fmt.Println("Welcome to the Pokedex!")
@@ -110,6 +113,23 @@ func commandCatch(conf *config, params ...string) error {
 
 	fmt.Printf("Throwing a Pokeball at %s...\n", pokemonName)
 
+	pokemon, err := internal.GetPokemonInformation(pokemonName)
+
+	if err != nil {
+		return fmt.Errorf("error when fetching pokemon information: %v", err)
+	}
+
+	baseExperience := pokemon.BaseExperience
+	chance := rand.IntN(baseExperience)
+	threshold := 40
+
+	if chance < threshold {
+		pokedex[pokemonName] = pokemon
+		fmt.Printf("%s was caught!\n", pokemonName)
+	} else {
+		fmt.Printf("%s escaped!\n", pokemonName)
+	}
+
 	return nil
 }
 
@@ -167,7 +187,13 @@ func main() {
 		}
 
 		firstWord := cleanUserInput[0]
-		params := cleanUserInput[1:]
+
+		var params []string
+		if len(cleanUserInput) > 1 {
+			params = cleanUserInput[1:]
+		} else {
+			params = []string{}
+		}
 
 		command, ok := commands[firstWord]
 		if !ok {
