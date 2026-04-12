@@ -38,7 +38,14 @@ func commandHelp(conf *config) error {
 }
 
 func commandMap(conf *config) error {
-	locationArea := internal.GetLocationArea()
+	locationArea := internal.GetLocationArea(conf.Next)
+
+	conf.Next = locationArea.Next
+	conf.Previous = locationArea.Previous
+
+	for _, area := range locationArea.Results {
+		fmt.Println(area.Name)
+	}
 
 	return nil
 }

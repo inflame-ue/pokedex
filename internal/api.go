@@ -16,9 +16,13 @@ type LocationArea struct {
 	} `json:"results"`
 }
 
-func GetLocationArea() LocationArea {
-	url := "https://pokeapi.co/api/v2/location-area"
-	res, err := http.Get(url)
+func GetLocationArea(url *string) LocationArea {
+	if url == nil {
+		tempUrl := "https://pokeapi.co/api/v2/location-area"
+		url = &tempUrl
+	}
+
+	res, err := http.Get(*url)
 	if err != nil {
 		log.Fatal(err)
 	}
