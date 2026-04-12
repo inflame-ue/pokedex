@@ -133,13 +133,14 @@ func main() {
 		}
 
 		firstWord := cleanUserInput[0]
+		params := cleanUserInput[1:]
 
 		command, ok := commands[firstWord]
 		if !ok {
 			fmt.Println("Unknown command")
 			continue
 		}
-		err := command.callback(&conf)
+		err := command.callback(&conf, params...)
 		if err != nil {
 			fmt.Printf("error: %v", err)
 		}
