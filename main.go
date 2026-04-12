@@ -10,6 +10,12 @@ type cliCommand struct {
 	name        string
 	description string
 	callback    func() error
+	config      *configType
+}
+
+type configType struct {
+	Next     string
+	Previous string
 }
 
 func commandExit() error {
@@ -21,11 +27,20 @@ func commandExit() error {
 func commandHelp() error {
 	fmt.Println("Welcome to the Pokedex!")
 	fmt.Println("Usage:")
+	fmt.Println()
 
 	for name, command := range commands {
 		fmt.Printf("%s: %s\n", name, command.description)
 	}
 
+	return nil
+}
+
+func commandMap() error {
+	return nil
+}
+
+func commandBMap() error {
 	return nil
 }
 
@@ -43,6 +58,16 @@ func main() {
 			name:        "help",
 			description: "Displays a help message",
 			callback:    commandHelp,
+		},
+		"map": {
+			name:        "help",
+			description: "Displays the names of 20 location areas in the Pokemon world",
+			callback:    commandMap,
+		},
+		"bmap": {
+			name:        "bmap",
+			description: "Displays the previous 20 locations in the Pokemon world",
+			callback:    commandBMap,
 		},
 	}
 
