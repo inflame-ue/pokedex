@@ -161,7 +161,7 @@ func commandInspect(conf *config, params ...string) error {
 
 	fmt.Println("Types:")
 	for _, type_ := range pokemon.Types {
-		fmt.Printf(" - %s", type_.Type.Name)
+		fmt.Printf(" - %s\n", type_.Type.Name)
 	}
 
 	return nil
