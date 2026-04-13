@@ -137,12 +137,12 @@ func commandInspect(conf *config, params ...string) error {
 	if len(params) == 0 {
 		return fmt.Errorf("please provide a pokemon name")
 	}
-	
+
 	pokemonName := params[0]
 	if len(pokemonName) == 0 {
 		return fmt.Errorf("please provide a non-empty pokemon name")
 	}
-	
+
 	pokemon, ok := pokedex[pokemonName]
 
 	if !ok {
@@ -166,7 +166,6 @@ func commandInspect(conf *config, params ...string) error {
 
 	return nil
 }
-
 
 var commands map[string]cliCommand
 
@@ -204,10 +203,10 @@ func main() {
 			callback:    commandCatch,
 		},
 		"inspect": {
-			name: 		 "inspect",
+			name:        "inspect",
 			description: "Display information about a pokemon, if the pokemon have been caugh and is in the pokedex.",
-			callback:	commandInspect
-		}
+			callback:    commandInspect,
+		},
 	}
 	conf := config{
 		Next:      nil,
