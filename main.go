@@ -167,6 +167,20 @@ func commandInspect(conf *config, params ...string) error {
 	return nil
 }
 
+func commandPokedex(conf *config, params ...string) error {
+	if len(pokedex) == 0 {
+		fmt.Println("there are no pokemon in the pokedex, you have to catch some!")
+		return nil
+	}
+
+	fmt.Println("Your pokedex:")
+	for pokemonName := range pokedex {
+		fmt.Printf(" - %s\n", pokemonName)
+	}
+
+	return nil
+}
+
 var commands map[string]cliCommand
 
 func main() {
@@ -206,6 +220,11 @@ func main() {
 			name:        "inspect",
 			description: "Display information about a pokemon, if the pokemon have been caugh and is in the pokedex.",
 			callback:    commandInspect,
+		},
+		"pokedex": {
+			name:        "pokedex",
+			description: "Display all pokemon that are in the pokedex.",
+			callback:    commandPokedex,
 		},
 	}
 	conf := config{
