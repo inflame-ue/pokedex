@@ -133,6 +133,41 @@ func commandCatch(conf *config, params ...string) error {
 	return nil
 }
 
+func commandInspect(conf *config, params ...string) error {
+	if len(params) == 0 {
+		return fmt.Errorf("please provide a pokemon name")
+	}
+	
+	pokemonName := params[0]
+	if len(pokemonName) == 0 {
+		return fmt.Errorf("please provide a non-empty pokemon name")
+	}
+	
+	pokemon, ok := pokedex[pokemonName]
+
+	if !ok {
+		fmt.Println("you have not caught that pokemon")
+		return nil
+	}
+
+	fmt.Printf("Name: %s\n", pokemonName)
+	fmt.Printf("Height: %d\n", pokemon.Height)
+	fmt.Printf("Weight: %d\n", pokemon.Weight)
+	fmt.Println("Stats:")
+
+	for _, stat := range pokemon.Stats {
+		fmt.Printf(" - %s: %d\n", stat.Stat.Name, stat.BaseStat)
+	}
+
+	fmt.Println("Types:")
+	for _, type_ := range pokemon.Types {
+		fmt.Printf(" - %s", type_.Type.Name)
+	}
+
+	return nil
+}
+
+
 var commands map[string]cliCommand
 
 func main() {
@@ -168,6 +203,11 @@ func main() {
 			description: "Catch a pokemon! Catching Pokemon adds them to the Pokedex.",
 			callback:    commandCatch,
 		},
+		"inspect": {
+			name: 		 "inspect",
+			description: "Display information about a pokemon, if the pokemon have been caugh and is in the pokedex."
+			callback:	commandInspect
+		}
 	}
 	conf := config{
 		Next:      nil,
