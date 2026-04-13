@@ -205,7 +205,7 @@ func main() {
 		},
 		"inspect": {
 			name: 		 "inspect",
-			description: "Display information about a pokemon, if the pokemon have been caugh and is in the pokedex."
+			description: "Display information about a pokemon, if the pokemon have been caugh and is in the pokedex.",
 			callback:	commandInspect
 		}
 	}
